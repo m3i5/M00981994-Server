@@ -41,6 +41,7 @@ app.get("/lessons", async function (req, res) {
   res.send(results);
 });
 
+//Send order to database
 app.post("/orders", async function (req, res) {
   console.log("New order received: ", req.body);
   let collection = await db.collection("Orders");
@@ -48,6 +49,7 @@ app.post("/orders", async function (req, res) {
   res.send(result);
 });
 
+//Update lesson quantity
 app.put("/lessons/:_id", async function (req, res) {
   let collection = await db.collection("Lessons");
 
@@ -59,14 +61,16 @@ app.put("/lessons/:_id", async function (req, res) {
   console.log(result);
 });
 
-app.delete("/orders/:_id", async function(req, res) {
-  const query = { _id: new ObjectId(req.params._id) };
-  let collection = await db.collection("Orders");
-  let result = await collection.deleteOne(query);
-  console.log(result);
-  res.send(result).status(200);
-})
 
+// app.delete("/orders/:_id", async function(req, res) {
+//   const query = { _id: new ObjectId(req.params._id) };
+//   let collection = await db.collection("Orders");
+//   let result = await collection.deleteOne(query);
+//   console.log(result);
+//   res.send(result).status(200);
+// })
+
+//Get all time lesson purchases
 app.get("/enrolment/:lessonid", async function (req, res) {
 
   let lessonId = Number(req.params.lessonid);
@@ -101,7 +105,7 @@ app.get("/search", async function(req,res) {
   let collection = await db.collection("Lessons")
   let allLessons = await collection.find({}).toArray();
 
-  //If query is empty, return all lessons
+  //If query is empty, return all lessons like GET /lessons
   if(!searchQuery) return res.send(allLessons);
 
   let matchingLessons = [];
@@ -126,6 +130,8 @@ app.get("/search", async function(req,res) {
   res.send(matchingLessons)
 })
 
+//Get all tutors for dropdown
+//Could be implemented in frontend only
 app.get("/tutors", async function (req, res) {
   let collection = await db.collection("Lessons");
   let allLessons = await collection.find({}).toArray();
