@@ -126,6 +126,22 @@ app.get("/search", async function(req,res) {
   res.send(matchingLessons)
 })
 
+app.get("/teachers", async function (req, res) {
+  let collection = await db.collection("Lessons");
+  let allLessons = await collection.find({}).toArray();
+
+  let teachers = [];
+
+  for (let i=0; i< allLessons.length; i++){
+    let tutorName = allLessons[i].tutor;
+    if (tutorName && !teachers.includes(tutorName)){
+      teachers.push(tutorName);
+    }
+  }
+
+  res.send(teachers);
+})
+
 //Unrecognised request
 app.use(function (req, res) {
   res.status(404).send("404: Not Found");
