@@ -126,7 +126,7 @@ app.get("/search", async function(req,res) {
   res.send(matchingLessons)
 })
 
-app.get("/teachers", async function (req, res) {
+app.get("/tutors", async function (req, res) {
   let collection = await db.collection("Lessons");
   let allLessons = await collection.find({}).toArray();
 
