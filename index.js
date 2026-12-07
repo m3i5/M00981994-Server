@@ -119,7 +119,7 @@ app.get("/search", async function(req,res) {
       subject.includes(searchQuery) ||
       tutor.includes(searchQuery) ||
       location.includes(searchQuery) ||
-      price.includes(searchQueryuery) ||
+      price.includes(searchQuery) ||
       quantity.includes(searchQuery)
     ) matchingLessons.push(lesson);
   }
