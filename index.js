@@ -116,11 +116,11 @@ app.get("/search", async function(req,res) {
     let quantity = String(lesson.subject).toLowerCase();
 
     if (
-      subject.includes(query) ||
-      tutor.includes(query) ||
-      location.includes(query) ||
-      price.includes(query) ||
-      quantity.includes(query)
+      subject.includes(searchQuery) ||
+      tutor.includes(searchQuery) ||
+      location.includes(searchQuery) ||
+      price.includes(searchQueryuery) ||
+      quantity.includes(searchQuery)
     ) matchingLessons.push(lesson);
   }
   res.send(matchingLessons)
