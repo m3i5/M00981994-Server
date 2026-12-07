@@ -28,7 +28,7 @@ app.use("/images", function (request, response) {
 app.use(express.json());
 app.use(cors());
 
-Logger
+//Logger
 app.use(function (req, res, next) {
   console.log(`${req.method} ${req.url}`);
   next();
