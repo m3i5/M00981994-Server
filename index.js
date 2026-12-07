@@ -28,7 +28,7 @@ app.use("/images", function (request, response) {
 app.use(express.json());
 app.use(cors());
 
-//Logger
+Logger
 app.use(function (req, res, next) {
   console.log(`${req.method} ${req.url}`);
   next();
@@ -50,9 +50,8 @@ app.post("/orders", async function (req, res) {
 
 app.put("/lessons/:_id", async function (req, res) {
   let collection = await db.collection("Lessons");
-  let tempid = req.params._id;
 
-  const query = { _id: new ObjectId(tempid) };
+  const query = { _id: new ObjectId(req.params._id) };
   const updates = { $set: req.body };
 
   result = await collection.updateOne(query, updates);
@@ -68,6 +67,34 @@ app.delete("/orders/:_id", async function(req, res) {
   res.send(result).status(200);
 })
 
+app.get("/enrolment/:lessonid", async function (req, res) {
+
+  let lessonId = Number(req.params.lessonid);
+
+  if (isNaN(lessonid)){
+    res.status(400).send("Invalid lesson ID")
+  }
+
+  let collection = await db.collection("Orders");
+  let ordersPlaced = await collection.find({}).toArray();
+  let lessonsPurchased = 0;
+
+  ordersPlaced.forEach((order) => {
+    if(Array.isArray(order.cartContent)) {
+      order.cartContent.forEach((item) => {
+        if (item.id === lessonId){
+          lessonsPurchased += item.quantity
+        }
+      });
+    }
+  });
+
+  res.status(200).json({
+    lessonId: lessonId,
+    totalPurchased: lessonsPurchased
+  })
+})
+
 //Unrecognised request
 app.use(function (req, res) {
   res.status(404).send("404: Not Found");
@@ -77,36 +104,3 @@ app.use(function (req, res) {
 app.listen(port, function () {
   console.log("App started on port" + port);
 });
-
-let lessons = [
-  {
-    id: 1001,
-    quantity: 10,
-    subject: "Calculus I",
-    tutor: "Isaac Newton",
-    location: "Online",
-    price: 27.5,
-    image: "./images/calculus.jpg",
-    altText: "Image of integrals being solved",
-  },
-  {
-    id: 1002,
-    quantity: 12,
-    subject: "Chemistry",
-    tutor: "Marie Curie",
-    location: "Online",
-    price: 29.99,
-    image: "./images/chemistry.jpg",
-    altText: "Image of chemistry equipment",
-  },
-  {
-    id: 1003,
-    quantity: 7,
-    subject: "Physics",
-    tutor: "Albert Einstein",
-    location: "In-Class",
-    price: 16,
-    image: "./images/physics.jpg",
-    altText: "Physic formula on a blackboard",
-  },
-];
