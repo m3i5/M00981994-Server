@@ -130,16 +130,16 @@ app.get("/teachers", async function (req, res) {
   let collection = await db.collection("Lessons");
   let allLessons = await collection.find({}).toArray();
 
-  let teachers = [];
+  let tutors = [];
 
   for (let i=0; i< allLessons.length; i++){
     let tutorName = allLessons[i].tutor;
-    if (tutorName && !teachers.includes(tutorName)){
-      teachers.push(tutorName);
+    if (tutorName && !tutors.includes(tutorName)){
+      tutors.push(tutorName);
     }
   }
 
-  res.send(teachers);
+  res.send(tutors);
 })
 
 //Unrecognised request
