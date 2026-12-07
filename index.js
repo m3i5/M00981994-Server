@@ -102,7 +102,7 @@ app.get("/search", async function(req,res) {
   let allLessons = await collection.find({}).toArray();
 
   //If query is empty, return all lessons
-  if(!query) return res.send(allLessons);
+  if(!searchQuery) return res.send(allLessons);
 
   let matchingLessons = [];
 
