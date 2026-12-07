@@ -71,7 +71,7 @@ app.get("/enrolment/:lessonid", async function (req, res) {
 
   let lessonId = Number(req.params.lessonid);
 
-  if (isNaN(lessonid)){
+  if (isNaN(lessonId)){
     res.status(400).send("Invalid lesson ID")
   }
 
@@ -93,6 +93,37 @@ app.get("/enrolment/:lessonid", async function (req, res) {
     lessonId: lessonId,
     totalPurchased: lessonsPurchased
   })
+})
+
+app.get("/search", async function(req,res) {
+  let searchQuery = (req.query.q).toLocaleLowerCase().trim();
+
+  let collection = await db.collection("Lessons")
+  let allLessons = await collection.find({}).toArray();
+
+  //If query is empty, return all lessons
+  if(!query) return res.send(allLessons);
+
+  let matchingLessons = [];
+
+  for (let i=0; i < allLessons.length; i++){
+    let lesson = allLessons[i];
+
+    let subject = String(lesson.subject).toLowerCase();
+    let tutor = String(lesson.tutor).toLowerCase();
+    let location = String(lesson.location).toLowerCase();
+    let price = String(lesson.price).toLowerCase();
+    let quantity = String(lesson.subject).toLowerCase();
+
+    if (
+      subject.includes(query) ||
+      tutor.includes(query) ||
+      location.includes(query) ||
+      price.includes(query) ||
+      quantity.includes(query)
+    ) matchingLessons.push(lesson);
+  }
+  res.send(matchingLessons)
 })
 
 //Unrecognised request
